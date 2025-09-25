@@ -1,0 +1,230 @@
+/* SFRT优化系统 - 自定义样式 */
+
+body {
+    font-family: 'Microsoft YaHei', 'SimHei', sans-serif;
+    background-color: #f8f9fa;
+}
+
+.image-container {
+    position: relative;
+    min-height: 300px;
+    border: 2px dashed #dee2e6;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.image-placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+}
+
+.image-placeholder i {
+    opacity: 0.3;
+}
+
+.image-placeholder p {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+#originalImage,
+#processedImage {
+    max-height: 400px;
+    width: 100%;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.sphere-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.sphere-item {
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+    background-color: #f8f9fa;
+    border-left: 4px solid #0d6efd;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+.sphere-item:hover {
+    background-color: #e9ecef;
+    cursor: pointer;
+}
+
+.sphere-id {
+    font-weight: bold;
+    color: #0d6efd;
+}
+
+.sphere-info {
+    margin-top: 0.25rem;
+    color: #6c757d;
+}
+
+.card {
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    border: 1px solid rgba(0, 0, 0, 0.125);
+}
+
+.card-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+    background-color: #f8f9fa !important;
+}
+
+.btn {
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.form-range {
+    cursor: pointer;
+}
+
+.form-range::-webkit-slider-thumb {
+    background-color: #0d6efd;
+    border: none;
+}
+
+.form-range::-moz-range-thumb {
+    background-color: #0d6efd;
+    border: none;
+}
+
+.progress {
+    height: 8px;
+    border-radius: 4px;
+}
+
+.navbar-brand {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.status-indicator {
+    font-size: 0.9rem;
+}
+
+.toast {
+    min-width: 300px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container-fluid {
+        padding: 0.5rem;
+    }
+    
+    .image-container {
+        min-height: 200px;
+    }
+    
+    .image-placeholder {
+        height: 200px;
+    }
+    
+    #originalImage,
+    #processedImage {
+        max-height: 250px;
+    }
+    
+    .navbar-brand {
+        font-size: 1rem;
+    }
+}
+
+/* 加载动画 */
+.loading {
+    position: relative;
+    overflow: hidden;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* 球体高亮效果 */
+.sphere-highlight {
+    background-color: #fff3cd !important;
+    border-left-color: #ffc107 !important;
+    transform: scale(1.02);
+    transition: all 0.2s ease;
+}
+
+/* 自定义滚动条 */
+.sphere-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sphere-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.sphere-list::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.sphere-list::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* 按钮状态 */
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-success:not(:disabled):hover {
+    background-color: #198754;
+    border-color: #146c43;
+}
+
+.btn-warning:not(:disabled):hover {
+    background-color: #e0a800;
+    border-color: #d39e00;
+}
+
+.btn-primary:not(:disabled):hover {
+    background-color: #0b5ed7;
+    border-color: #0a58ca;
+}
+
+/* 文件输入样式 */
+.form-control[type="file"] {
+    cursor: pointer;
+}
+
+.form-control[type="file"]::-webkit-file-upload-button {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 0.375rem 0.75rem;
+    margin-right: 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.form-control[type="file"]::-webkit-file-upload-button:hover {
+    background-color: #5a6268;
+}
